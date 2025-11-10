@@ -10,6 +10,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@fission-ai/openspec": "^0.14.0",
     "@types/node": "^20.12.10",
     "chalk": "^4.1.2",
     "chokidar": "^3.6.0",

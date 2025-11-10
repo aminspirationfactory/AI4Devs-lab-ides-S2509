@@ -1,0 +1,102 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "LTI Talent Tracking System API - Baseline",
+    "version": "0.0.0.001",
+    "description": "Especificación OpenAPI del estado actual (baseline) del sistema. Documenta todos los endpoints implementados hasta la fecha."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3010",
+      "description": "Servidor de desarrollo local"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Health endpoint",
+        "description": "Endpoint de salud/raíz que responde con mensaje de bienvenida",
+        "operationId": "getRoot",
+        "tags": ["health", "root"],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa con mensaje de bienvenida",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Hola LTI!"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Something broke!"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "description": "Modelo de usuario del sistema. Definido en Prisma pero no utilizado actualmente en endpoints.",
+        "required": ["id", "email"],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Identificador único del usuario (autoincremental)",
+            "example": 1
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email único del usuario",
+            "example": "user@example.com"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Nombre del usuario (opcional)",
+            "example": "John Doe"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "description": "Estructura de error estándar (no implementada actualmente)",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Mensaje de error"
+          },
+          "code": {
+            "type": "string",
+            "description": "Código de error"
+          }
+        }
+      }
+    },
+    "securitySchemes": {}
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Endpoints de salud y estado del sistema"
+    },
+    {
+      "name": "root",
+      "description": "Endpoints raíz"
+    }
+  ]
+}
