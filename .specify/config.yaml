@@ -1,0 +1,42 @@
+# Spec-Kit Configuration
+# Configuration for Specification-Driven Development
+
+project:
+  name: "LTI Talent Tracking System"
+  version: "0.0.0.001"
+  description: "LTI Talent Tracking System - SpecDD Implementation"
+
+specs:
+  backend:
+    type: "openspec"
+    source: "./backend/src"
+    output: "./specs/openspec/openapi.yaml"
+    format: "yaml"
+    openapi_version: "3.0.3"
+    
+  frontend:
+    type: "speckit"
+    source: "./frontend/src"
+    output: "./specs/speckit/ui-spec.json"
+    format: "json"
+
+generation:
+  auto: true
+  watch: true
+  triggers:
+    - path: "backend/src/**/*"
+      action: "openspec"
+    - path: "frontend/src/**/*"
+      action: "speckit"
+    - path: "backend/prisma/schema.prisma"
+      action: "both"
+
+validation:
+  enabled: true
+  coverage_threshold: 100
+  strict_mode: true
+
+output:
+  sdd_path: "./docs/sdd/System-Design-Document.md"
+  specs_path: "./specs"
+

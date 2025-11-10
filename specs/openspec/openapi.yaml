@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: LTI Talent Tracking System API
+  version: 0.0.0.001
+  description: SDD Backend Specification - Auto-generated from Express + Prisma
+servers:
+  - url: http://localhost:3010
+    description: Development server
+paths:
+  /:
+    get:
+      summary: Endpoint GET /
+      description: Auto-generated from index.ts
+      responses:
+        '200':
+          description: Successful response
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Hola LTI!
+        '500':
+          description: Server error
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Primary key
+        email:
+          type: string
+        name:
+          type: string
+      required:
+        - email

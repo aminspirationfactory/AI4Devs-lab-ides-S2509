@@ -1,0 +1,31 @@
+{
+  "name": "lti-talent-tracking-system",
+  "version": "0.0.0.001",
+  "description": "LTI Talent Tracking System - SpecDD Implementation",
+  "private": true,
+  "scripts": {
+    "openspec:generate": "node scripts/generate-openspec.js",
+    "speckit:generate": "node scripts/generate-speckit.js",
+    "sdd:generate": "node scripts/generate-sdd.js",
+    "sdd:validate": "node scripts/validate-openspec.js && node scripts/validate-speckit.js",
+    "sdd:watch": "nodemon --watch backend/src --watch frontend/src --watch backend/prisma --exec npm run sdd:generate",
+    "sdd:serve": "npm run sdd:generate && npx serve docs/sdd/"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0",
+    "glob": "^10.3.10",
+    "@types/js-yaml": "^4.0.9",
+    "@types/glob": "^8.1.0",
+    "typescript": "^4.9.5",
+    "nodemon": "^3.0.2"
+  },
+  "keywords": [
+    "specdd",
+    "sdd",
+    "documentation",
+    "automation"
+  ],
+  "author": "",
+  "license": "ISC"
+}
+

@@ -1,0 +1,86 @@
+{
+  "project": {
+    "name": "LTI Talent Tracking System Frontend",
+    "version": "0.0.0.001"
+  },
+  "generatedAt": "2025-11-10T05:46:59.502Z",
+  "components": [
+    {
+      "name": "root",
+      "file": "frontend/src/index.tsx",
+      "type": "class",
+      "dependencies": [
+        {
+          "source": "react",
+          "type": "framework"
+        },
+        {
+          "source": "react-dom/client",
+          "type": "framework"
+        },
+        {
+          "source": "./index.css",
+          "type": "local"
+        },
+        {
+          "source": "./App",
+          "type": "local"
+        },
+        {
+          "source": "./reportWebVitals",
+          "type": "local"
+        }
+      ],
+      "hasTests": false
+    },
+    {
+      "name": "App",
+      "file": "frontend/src/App.tsx",
+      "type": "class",
+      "dependencies": [
+        {
+          "source": "react",
+          "type": "framework"
+        },
+        {
+          "source": "./logo.svg",
+          "type": "local"
+        },
+        {
+          "source": "./App.css",
+          "type": "local"
+        }
+      ],
+      "hasTests": false
+    },
+    {
+      "name": "linkElement",
+      "file": "frontend/src/tests/App.test.tsx",
+      "type": "class",
+      "dependencies": [
+        {
+          "source": "react",
+          "type": "framework"
+        },
+        {
+          "source": "@testing-library/react",
+          "type": "scoped-package"
+        },
+        {
+          "source": "../App",
+          "type": "local"
+        }
+      ],
+      "hasTests": false
+    }
+  ],
+  "apiContracts": [],
+  "dependencies": [],
+  "coverage": {
+    "components": 3,
+    "componentsWithProps": 0,
+    "componentsWithState": 0,
+    "componentsWithTests": 0,
+    "apiContracts": 0
+  }
+}

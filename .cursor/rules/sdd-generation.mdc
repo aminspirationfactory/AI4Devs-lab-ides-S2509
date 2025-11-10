@@ -1,0 +1,51 @@
+# SDD Auto-Generation Rules for Cursor
+
+## Triggers
+
+- On file change: `backend/src/**/*` → Regenerate OpenSpec
+- On file change: `frontend/src/**/*` → Regenerate Spec-Kit  
+- On file change: `backend/prisma/schema.prisma` → Regenerate both
+
+## Actions
+
+```bash
+# Comando único para regenerar SDD completo
+npm run sdd:generate
+
+# O comandos individuales
+npm run openspec:generate
+npm run speckit:generate
+```
+
+## Validation Rules
+
+- Verify OpenSpec covers 100% of Express routes
+- Verify Spec-Kit documents 100% of React components
+- Ensure Prisma models are converted to OpenAPI schemas
+- Check API contracts between frontend/backend specs
+
+## Workflow
+
+1. **On Code Change:**
+   - Detect changed files
+   - Determine which spec needs regeneration
+   - Run appropriate generator
+   - Validate output
+   - Update SDD document
+
+2. **On Schema Change:**
+   - Regenerate both OpenSpec and Spec-Kit
+   - Validate model coverage
+   - Update API contracts
+
+3. **On Component Change:**
+   - Regenerate Spec-Kit
+   - Update component specifications
+   - Validate prop/state consistency
+
+## Best Practices
+
+- Always validate after generation
+- Keep specs in sync with code
+- Document breaking changes
+- Maintain backward compatibility when possible
