@@ -1,0 +1,47 @@
+{
+  "name": "lti-talent-tracking-system",
+  "version": "0.0.0.001",
+  "type": "module",
+  "description": "LTI Talent Tracking System with SpecDD automation",
+  "scripts": {
+    "sdd:generate": "node scripts/generate-sdd.js",
+    "sdd:watch": "nodemon --watch backend/src --watch frontend/src --watch prisma/schema.prisma --watch backend/prisma/schema.prisma --exec \"npm run sdd:generate\"",
+    "sdd:validate": "node scripts/validate-sdd.js",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.10",
+    "chalk": "^4.1.2",
+    "chokidar": "^3.6.0",
+    "fast-glob": "^3.3.2",
+    "glob": "^10.3.10",
+    "gray-matter": "^4.0.3",
+    "handlebars": "^4.7.8",
+    "husky": "^9.0.11",
+    "js-yaml": "^4.1.0",
+    "jsdom": "^24.0.0",
+    "lint-staged": "^15.2.0",
+    "nodemon": "^3.1.0",
+    "prettier": "^3.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.3",
+    "yaml": "^2.3.4"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json,md,yaml,yml}": [
+      "prettier --write"
+    ],
+    "backend/src/**/*": [
+      "npm run sdd:generate --silent"
+    ],
+    "frontend/src/**/*": [
+      "npm run sdd:generate --silent"
+    ],
+    "prisma/schema.prisma": [
+      "npm run sdd:generate --silent"
+    ],
+    "backend/prisma/schema.prisma": [
+      "npm run sdd:generate --silent"
+    ]
+  }
+}

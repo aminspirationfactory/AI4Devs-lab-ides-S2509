@@ -1,0 +1,14 @@
+## 8. Data Models
+
+Se generaron a partir de `schema.prisma`.
+
+{{#each models}}
+### {{this.name}}
+
+| Campo | Tipo | Requerido | Descripción |
+|------|------|-----------|-------------|
+{{#each this.fields}}| {{name}} | {{type}} | {{#if required}}Sí{{else}}No{{/if}} | {{description}} |
+{{/each}}
+
+{{/each}}
+

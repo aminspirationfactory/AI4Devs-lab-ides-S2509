@@ -1,0 +1,17 @@
+## 10. System Architecture
+
+```mermaid
+flowchart LR
+  UI[React Components] --> API[Express Controllers]
+  API --> ORM[Prisma]
+  ORM --> DB[(PostgreSQL)]
+  subgraph Planned
+    AUTH[Auth Service (TODO)]
+  end
+  UI -->|future| AUTH
+```
+
+Notas:
+
+Este diagrama se actualiza manualmente por ahora; el pipeline lo mantiene en esta sección.
+

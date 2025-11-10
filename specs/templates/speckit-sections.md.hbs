@@ -1,0 +1,21 @@
+## 6. UI Components (SpecKit)
+
+### Componentes detectados
+
+{{#each components}}
+- **{{@key}}** — file: `{{this.file}}`, props: {{this.props.length}}, apiCalls: {{this.apiCalls.length}}
+{{/each}}
+
+### Flujos de datos
+
+- Actual: {{dataFlows.current}}
+- Planificado:
+{{#each dataFlows.planned}}
+  - **{{@key}}**: {{this}}
+{{/each}}
+
+### Routing
+
+- Actual: {{routing.current}}
+- Rutas planificadas: {{#each routing.plannedRoutes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+

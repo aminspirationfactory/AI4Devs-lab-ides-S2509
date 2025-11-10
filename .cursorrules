@@ -1,0 +1,30 @@
+# Configuración SpecDD para Cursor
+
+## Generación Automática de SDD
+
+Cuando se modifiquen los siguientes archivos, se debe regenerar automáticamente el SDD:
+
+- `backend/src/**/*` - Cualquier cambio en el código del backend
+- `frontend/src/**/*` - Cualquier cambio en el código del frontend
+- `prisma/schema.prisma` - Cambios en el esquema de Prisma
+- `backend/prisma/schema.prisma` - Cambios en el esquema de Prisma (ubicación alternativa)
+
+### Comandos disponibles
+
+- `npm run sdd:generate` - Regenera el SDD completo
+- `npm run sdd:watch` - Modo watch para regeneración automática
+- `npm run sdd:validate` - Valida que el SDD tenga contenido mínimo
+
+### Archivos generados
+
+- `specs/openspec/openapi.yaml` - Especificación OpenAPI del backend
+- `specs/speckit/ui-spec.json` - Especificación de componentes del frontend
+- `docs/sdd/System-Design-Document.out.md` - Documento SDD generado
+
+### Validación
+
+El sistema valida que:
+- Haya al menos 1 endpoint detectado
+- Haya al menos 1 componente detectado
+- Haya al menos 1 modelo de datos detectado
+

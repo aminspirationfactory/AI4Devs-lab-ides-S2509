@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: LTI Talent Tracking System API
+  version: 0.0.0.001
+  description: SDD Backend Specification - Auto-generated from Express + Prisma
+servers:
+  - url: http://localhost:3000
+    description: Local dev
+paths:
+  /:
+    get:
+      summary: Health endpoint
+      tags:
+        - health
+      responses:
+        "200":
+          description: Hola LTI!
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Hola LTI!
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        email:
+          type: string
+        name:
+          type: string
+      required:
+        - id
+        - email
+tags:
+  - name: users
+    description: User management operations (CRUD)
+  - name: auth
+    description: Authentication endpoints (TODO)
+  - name: health
+    description: System health monitoring

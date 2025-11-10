@@ -27,3 +27,6 @@ yarn-error.log*
 
 # .env
 
+# SpecDD generated files and cache
+scripts/.cache/
+docs/sdd/System-Design-Document.out.md

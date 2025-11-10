@@ -1,0 +1,16 @@
+## 4. API Design (OpenSpec)
+
+### Endpoints detectados
+
+{{#each endpoints}}
+- **{{this.method}} {{this.path}}** — tags: {{this.tags}}
+{{/each}}
+
+### OpenAPI (resumen)
+
+- Version: {{openapi.info.version}}
+- Title: {{openapi.info.title}}
+- Tags: {{#each openapi.tags}}{{this.name}}{{#unless @last}}, {{/unless}}{{/each}}
+
+> El documento completo está en `specs/openspec/openapi.yaml`.
+

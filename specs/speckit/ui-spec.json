@@ -1,0 +1,63 @@
+{
+  "version": "0.0.0.001",
+  "components": {
+    "App": {
+      "file": "frontend/src/App.tsx",
+      "props": [],
+      "state": "none",
+      "apiCalls": [],
+      "dependencies": [],
+      "description": ""
+    },
+    "index": {
+      "file": "frontend/src/index.tsx",
+      "props": [],
+      "state": "none",
+      "apiCalls": [],
+      "dependencies": [],
+      "description": ""
+    },
+    "react-app-env.d": {
+      "file": "frontend/src/react-app-env.d.ts",
+      "props": [],
+      "state": "none",
+      "apiCalls": [],
+      "dependencies": [],
+      "description": ""
+    },
+    "reportWebVitals": {
+      "file": "frontend/src/reportWebVitals.ts",
+      "props": [],
+      "state": "none",
+      "apiCalls": [],
+      "dependencies": [],
+      "description": ""
+    },
+    "setupTests": {
+      "file": "frontend/src/setupTests.ts",
+      "props": [],
+      "state": "none",
+      "apiCalls": [],
+      "dependencies": [],
+      "description": ""
+    },
+    "App.test": {
+      "file": "frontend/src/tests/App.test.tsx",
+      "props": [],
+      "state": "none",
+      "apiCalls": [],
+      "dependencies": [],
+      "description": ""
+    }
+  },
+  "dataFlows": {
+    "current": "No API communication implemented",
+    "planned": {
+      "userManagement": "Components → API Client → Express → Prisma → PostgreSQL"
+    }
+  },
+  "routing": {
+    "current": "No routing implemented",
+    "plannedRoutes": ["/", "/users", "/login", "/dashboard"]
+  }
+}
